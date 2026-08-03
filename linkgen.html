@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Extreme Link Generator Pro (Ultra Performance Edition)</title>
+
+<style>
+:root {
+  --bg-main: #0b0f19;
+  --bg-card: #151d30;
+  --bg-sidebar: #0e1626;
+  --accent: #3b82f6;
+  --accent-hover: #2563eb;
+  --accent-success: #10b981;
+  --text-main: #f3f4f6;
+  --text-muted: #9ca3af;
+  --border: #1e293b;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg-main);
+  color: var(--text-main);
+  height: 100vh;
+  overflow: hidden;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+  background: var(--bg-sidebar);
+  border-right: 1px solid var(--border);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  overflow-y: auto;
+}
+
+h2 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  letter-spacing: 0.05em;
+}
+
+input, textarea, select {
+  width: 100%;
+  padding: 10px 12px;
+  background: var(--bg-main);
+  border: 1px solid var(--border);
+  color: var(--text-main);
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 0.9rem;
+  transition: border-color 0.15s ease;
+}
+
+input:focus, textarea:focus, select:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+textarea {
+  resize: vertical;
+  height: 80px;
+}
+
+.btn-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+button {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 8px;
+  background: var(--accent);
+  color: white;
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+button:hover:not(:disabled) {
+  background: var(--accent-hover);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+button.secondary {
+  background: #1e293b;
+  border: 1px solid var(--border);
+}
+
+button.secondary:hover:not(:disabled) {
+  background: #334155;
+}
+
+button.danger {
+  background: #ef4444;
+}
+
+button.danger:hover:not(:disabled) {
+  background: #dc2626;
+}
+
+/* Background Toggle Control */
+.toggle-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--bg-main);
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 44px;
+  height: 22px;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #334155;
+  transition: .2s;
+  border-radius: 22px;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 16px;
+  width: 16px;
+  left: 3px;
+  bottom: 3px;
+  background-color: white;
+  transition: .2s;
+  border-radius: 50%;
+}
+
+input:checked + .slider {
+  background-color: var(--accent-success);
+}
+
+input:checked + .slider:before {
+  transform: translateX(22px);
+}
+
+/* Stats */
+.stats-panel {
+  background: var(--bg-main);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.stat-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+}
+
+.stat-val {
+  font-family: monospace;
+  font-weight: bold;
+}
+
+/* Progress */
+.progress-container {
+  display: none;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 8px;
+  background: var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  width: 0%;
+  height: 100%;
+  background: var(--accent-success);
+  transition: width 0.1s linear;
+}
+
+/* Main Area */
+.main {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  overflow: hidden;
+}
+
+.main-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.search-bar {
+  display: flex;
+  gap: 8px;
+  width: 320px;
+}
+
+/* Output Console */
+.console-wrapper {
+  flex: 1;
+  background: var(--bg-sidebar);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.console-header {
+  background: var(--bg-card);
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.console-title {
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+
+.console-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.console-output {
+  flex: 1;
+  padding: 16px;
+  overflow-y: auto;
+  font-family: monospace;
+  font-size: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.console-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 10px;
+  background: var(--bg-main);
+  border-radius: 6px;
+  border: 1px solid transparent;
+}
+
+.console-row:hover {
+  border-color: var(--border);
+}
+
+.copy-row-btn {
+  background: transparent;
+  padding: 4px 8px;
+  font-size: 0.75rem;
+  border: 1px solid var(--border);
+}
+
+.copy-row-btn:hover {
+  background: var(--bg-card);
+}
+
+/* Analytics Row */
+.analytics-section {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 16px;
+  height: 180px;
+}
+
+.chart-container {
+  background: var(--bg-sidebar);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+canvas {
+  flex: 1;
+  width: 100%;
+}
+
+.top-patterns {
+  background: var(--bg-sidebar);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow-y: auto;
+}
+
+.top-patterns h3 {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.pattern-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.8rem;
+  font-family: monospace;
+}
+
+.pattern-item {
+  display: flex;
+  justify-content: space-between;
+}
+</style>
+</head>
+
+<body>
+
+<div class="layout">
+
+  <div class="sidebar">
+    <h2>⚡ Multi-Core Generator</h2>
+
+    <div class="form-group">
+      <label for="mode">Domain Engine</label>
+      <select id="mode">
+        <optgroup label="IP Wildcards">
+          <option value="nip.io">nip.io</option>
+          <option value="sslip.io">sslip.io</option>
+          <option value="xip.io">xip.io</option>
+        </optgroup>
+        <optgroup label="Local/Dev">
+          <option value="localtest.me">localtest.me</option>
+          <option value="lvh.me">lvh.me</option>
+          <option value="vcap.me">vcap.me</option>
+          <option value="traefik.me">traefik.me</option>
+          <option value="traefik.me/">traefik.me/</option>
+          <option value="backname.io">backname.io</option>
+          <option value="anyip.dev">anyip.dev</option>
+          <option value="my.local.ip.co">my.local.ip.co</option>
+          <option value="local-ip.sh">local-ip.sh</option>
+        </optgroup>
+        <optgroup label="Sandbox / Invalid">
+          <option value="test">.test</option>
+          <option value="localhost">.localhost</option>
+          <option value="invalid">.invalid</option>
+        </optgroup>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="ip">Target IP (Required for IP Modes)</label>
+      <input id="ip" value="127.0.0.1" placeholder="e.g. 192.168.1.1">
+    </div>
+
+    <div class="form-group">
+      <label for="words">Subdomain Pool (Comma Separated)</label>
+      <textarea id="words" placeholder="study, school, admin, portal, student, login, class, grades, dashboard, library, edu, staff"></textarea>
+    </div>
+
+    <div class="form-group">
+      <label>Unthrottled Background Mode</label>
+      <div class="toggle-container">
+        <span style="font-size: 0.8rem; color: var(--text-main);">Prevent Tab Sleeping</span>
+        <label class="switch">
+          <input type="checkbox" id="keep-alive-toggle" onchange="toggleKeepAlive(this.checked)">
+          <span class="slider"></span>
+        </label>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="q-val">Q (Custom Quantity)</label>
+      <div style="display: flex; gap: 8px;">
+        <input type="number" id="q-val" value="500" placeholder="Custom count" style="flex: 1;">
+        <button onclick="startGeneration(parseInt(document.getElementById('q-val').value) || 500)" style="background: var(--accent); padding: 10px;">Run Q</button>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Batch Size</label>
+      <div class="btn-grid">
+        <button onclick="startGeneration(100)">100</button>
+        <button onclick="startGeneration(1000)">1,000</button>
+        <button onclick="startGeneration(10000)">10,000</button>
+        <button onclick="startGeneration(100000)">100,000</button>
+        <button style="grid-column: span 2; background: var(--accent-success);" onclick="startGeneration(1000000)">⚡ Generate 1,000,000</button>
+        <button style="grid-column: span 2; background: #8b5cf6;" onclick="startGeneration(5000000)">🚀 Generate 5,000,000</button>
+      </div>
+    </div>
+
+    <div class="progress-container" id="progress-wrapper">
+      <label style="display:flex; justify-content:space-between;">
+        <span>Progress</span>
+        <span id="progress-pct">0%</span>
+      </label>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+    </div>
+
+    <div class="stats-panel">
+      <div class="stat-row">
+        <span>Total Processed:</span>
+        <span class="stat-val" id="stat-total">0</span>
+      </div>
+      <div class="stat-row">
+        <span>Speed:</span>
+        <span class="stat-val" style="color:var(--accent-success);" id="stat-speed">0 links/sec</span>
+      </div>
+      <hr style="border: 0; border-top: 1px solid var(--border); margin: 4px 0;">
+      <div class="stat-row">
+        <span>IP Wildcards:</span>
+        <span class="stat-val" id="stat-ip">0</span>
+      </div>
+      <div class="stat-row">
+        <span>Local Hosts:</span>
+        <span class="stat-val" id="stat-local">0</span>
+      </div>
+      <div class="stat-row">
+        <span>Sandboxes:</span>
+        <span class="stat-val" id="stat-sandbox">0</span>
+      </div>
+    </div>
+
+    <button class="danger" onclick="clearAll()">Clear Session</button>
+  </div>
+
+  <div class="main">
+    
+    <div class="main-header">
+      <h2>Live Dashboard</h2>
+      <div class="search-bar">
+        <input type="text" id="search-input" placeholder="Quick search generated..." oninput="handleSearch()">
+      </div>
+    </div>
+
+    <div class="console-wrapper">
+      <div class="console-header">
+        <span class="console-title" id="console-status">Ready</span>
+        <div class="console-actions">
+          <button class="secondary" style="padding: 6px 12px; font-size: 0.75rem;" onclick="copyAll()">📋 Copy All</button>
+          <button style="padding: 6px 12px; font-size: 0.75rem;" onclick="exportStreamed()">💾 Export Streamed TXT</button>
+        </div>
+      </div>
+      <div class="console-output" id="out">
+        <div style="color: var(--text-muted); text-align: center; margin-top: 50px;">Links will populate here during generation. For huge sets, UI only displays the newest matches to prevent lag.</div>
+      </div>
+    </div>
+
+    <div class="analytics-section">
+      <div class="chart-container">
+        <div class="console-title" style="margin-bottom: 8px;">Structure Ratio</div>
+        <canvas id="chart" width="500" height="120"></canvas>
+      </div>
+      
+      <div class="top-patterns">
+        <h3>Top Unique Subdomain Prefixes</h3>
+        <div class="pattern-list" id="patterns-list">
+          <div style="color: var(--text-muted);">No data yet</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+// Highly Optimized Web Worker: Computes analytics and pre-joins chunks before sending to the main thread
+const workerBlobCode = `
+self.onmessage = function(e) {
+  const { mode, ip, words, count, type } = e.data;
+  
+  let generated = 0;
+  const chunkSize = 50000; // Large chunk size minimizes postMessage overhead
+  const seen = new Set();
+  const patterns = {};
+  
+  let ipc = 0, loc = 0, san = 0;
+
+  function getUniqueLink() {
+    let attempts = 0;
+    while (attempts < 50) {
+      const w1 = words[Math.floor(Math.random() * words.length)];
+      const w2 = words[Math.floor(Math.random() * words.length)];
+      const w3 = words[Math.floor(Math.random() * words.length)];
+      
+      let link = "";
+      if (type === "ip") {
+        link = "http://" + w1 + "." + w2 + "." + w3 + "." + ip + "." + mode;
+      } else {
+        link = "http://" + w1 + "." + w2 + "." + w3 + "." + mode;
+      }
+      
+      if (!seen.has(link)) {
+        seen.add(link);
+        return { link, prefix: w1 + "." + w2 + "." + w3 };
+      }
+      attempts++;
+    }
+    
+    const fallbackSeed = Math.floor(Math.random() * 90000000) + 10000000;
+    const w1 = words[Math.floor(Math.random() * words.length)];
+    const link = type === "ip"
+      ? "http://" + w1 + "-" + fallbackSeed + "." + ip + "." + mode
+      : "http://" + w1 + "-" + fallbackSeed + "." + mode;
+    return { link, prefix: w1 };
+  }
+
+  while (generated < count) {
+    const batchCount = Math.min(chunkSize, count - generated);
+    const chunk = [];
+    const uiPreview = [];
+
+    for (let i = 0; i < batchCount; i++) {
+      const data = getUniqueLink();
+      chunk.push(data.link);
+      
+      // Save top 20 items for real-time UI preview stream
+      if (i < 20) {
+        uiPreview.push(data.link);
+      }
+
+      // Worker handles analytics to free up the main thread
+      if (type === "ip") ipc++;
+      else if (type === "local") loc++;
+      else san++;
+
+      // Pattern tracking sample
+      if (i < 200) {
+        patterns[data.prefix] = (patterns[data.prefix] || 0) + 1;
+      }
+    }
+    
+    generated += batchCount;
+
+    // Send the pre-joined chunk to avoid main-thread join crashes!
+    self.postMessage({
+      type: 'chunk',
+      preJoined: chunk.join("\\r\\n") + "\\r\\n",
+      uiPreview: uiPreview,
+      stats: { ipc, loc, san, total: generated },
+      patterns: patterns,
+      progress: (generated / count) * 100,
+      done: generated >= count
+    });
+  }
+};
+`;
+
+const blob = new Blob([workerBlobCode], { type: 'application/javascript' });
+const workerUrl = URL.createObjectURL(blob);
+let generatorWorker = null;
+
+// Audio Context for Background keep-alive
+let audioCtx = null;
+let silenceNode = null;
+
+// Application State (Highly optimized memory representation)
+let linkStorage = []; // Array of pre-joined text string blocks instead of 5M individual strings!
+let total = 0, ipc = 0, loc = 0, san = 0;
+let patterns = {};
+const MAX_VISIBLE_UI = 150;
+
+// Throttling State
+let animationFrameId = null;
+let lastUiUpdate = 0;
+let pendingUiData = null;
+
+function toggleKeepAlive(enable) {
+  if (enable) {
+    try {
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      const bufferSize = 2 * audioCtx.sampleRate;
+      const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+      const output = noiseBuffer.getChannelData(0);
+      
+      for (let i = 0; i < bufferSize; i++) {
+        output[i] = Math.random() * 0.00001;
+      }
+
+      silenceNode = audioCtx.createBufferSource();
+      silenceNode.buffer = noiseBuffer;
+      silenceNode.loop = true;
+      silenceNode.connect(audioCtx.destination);
+      silenceNode.start();
+    } catch (e) {
+      console.warn("Audio Context background keeping is blocked or unsupported.", e);
+    }
+  } else {
+    if (silenceNode) {
+      silenceNode.stop();
+      silenceNode.disconnect();
+      silenceNode = null;
+    }
+    if (audioCtx) {
+      audioCtx.close();
+      audioCtx = null;
+    }
+  }
+}
+
+function getWords() {
+  const w = document.getElementById("words").value;
+  return w ? w.split(",").map(x => x.trim()).filter(Boolean)
+           : ["study","school","admin","portal","student","login","class","grades","dashboard","library","edu","staff"];
+}
+
+function getModeType(mode) {
+  if (["nip.io","sslip.io","xip.io"].includes(mode)) return "ip";
+  if (["localtest.me","lvh.me","vcap.me","traefik.me","traefik.me/","backname.io","anyip.dev","my.local.ip.co","local-ip.sh"].includes(mode)) return "local";
+  return "sandbox";
+}
+
+function startGeneration(count) {
+  if (generatorWorker) {
+    generatorWorker.terminate();
+  }
+
+  const mode = document.getElementById("mode").value;
+  const ip = document.getElementById("ip").value.trim();
+  const words = getWords();
+  const type = getModeType(mode);
+
+  if (type === "ip" && !ip) {
+    alert("Please input an IP Address for IP mode generation.");
+    return;
+  }
+
+  document.getElementById("progress-wrapper").style.display = "flex";
+  document.getElementById("console-status").textContent = "Generating via Web Worker...";
+  
+  const startTime = performance.now();
+  let receivedCount = 0;
+
+  generatorWorker = new Worker(workerUrl);
+  generatorWorker.postMessage({ mode, ip, words, count, type });
+
+  generatorWorker.onmessage = function(e) {
+    const data = e.data;
+    
+    // Crucial Performance: Store pre-joined blocks directly
+    linkStorage.push(data.preJoined);
+    receivedCount = data.stats.total;
+
+    total = receivedCount;
+    ipc = data.stats.ipc;
+    loc = data.stats.loc;
+    san = data.stats.san;
+
+    // Merge worker-computed patterns smoothly
+    for (const [key, val] of Object.entries(data.patterns)) {
+      patterns[key] = (patterns[key] || 0) + val;
+    }
+
+    // Queue data for throttled requestAnimationFrame render loop
+    pendingUiData = {
+      uiPreview: data.uiPreview,
+      progress: data.progress,
+      done: data.done,
+      elapsedSecs: (performance.now() - startTime) / 1000,
+      receivedCount
+    };
+
+    scheduleUiUpdate();
+  };
+}
+
+// Throttles updates to prevent layout/repaint thrashing in the DOM
+function scheduleUiUpdate() {
+  if (!animationFrameId) {
+    animationFrameId = requestAnimationFrame(updateUiCallback);
+  }
+}
+
+function updateUiCallback() {
+  animationFrameId = null;
+  if (!pendingUiData) return;
+
+  const now = performance.now();
+  // Limit UI repaints to a maximum of ~10 FPS (100ms) to ensure absolute smoothness
+  if (now - lastUiUpdate < 100 && !pendingUiData.done) {
+    scheduleUiUpdate();
+    return;
+  }
+  lastUiUpdate = now;
+
+  const data = pendingUiData;
+  const out = document.getElementById("out");
+  
+  if (total === data.receivedCount && total <= 50000) {
+    out.innerHTML = "";
+  }
+
+  // Draw lightweight live preview
+  const docFrag = document.createDocumentFragment();
+  data.uiPreview.forEach(link => {
+    const row = document.createElement("div");
+    row.className = "console-row";
+    row.innerHTML = `<span>${link}</span><button class="copy-row-btn" onclick="navigator.clipboard.writeText('${link}')">Copy</button>`;
+    docFrag.appendChild(row);
+  });
+  out.prepend(docFrag);
+
+  while (out.children.length > MAX_VISIBLE_UI) {
+    out.removeChild(out.lastChild);
+  }
+
+  // Performance calculation
+  const speed = Math.round(data.receivedCount / data.elapsedSecs);
+
+  document.getElementById("stat-total").textContent = total.toLocaleString();
+  document.getElementById("stat-speed").textContent = `${speed.toLocaleString()} links/sec`;
+  document.getElementById("stat-ip").textContent = ipc.toLocaleString();
+  document.getElementById("stat-local").textContent = loc.toLocaleString();
+  document.getElementById("stat-sandbox").textContent = san.toLocaleString();
+
+  document.getElementById("progress-pct").textContent = `${Math.round(data.progress)}%`;
+  document.getElementById("progress-fill").style.width = `${data.progress}%`;
+
+  renderPatterns();
+  drawChart();
+
+  if (data.done) {
+    document.getElementById("console-status").textContent = `Generated ${total.toLocaleString()} URLs in ${data.elapsedSecs.toFixed(2)}s`;
+    document.getElementById("progress-wrapper").style.display = "none";
+    if (generatorWorker) {
+      generatorWorker.terminate();
+      generatorWorker = null;
+    }
+  }
+}
+
+function renderPatterns() {
+  const sorted = Object.entries(patterns)
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 5);
+
+  const container = document.getElementById("patterns-list");
+  if (sorted.length === 0) {
+    container.innerHTML = `<div style="color: var(--text-muted);">No data yet</div>`;
+    return;
+  }
+
+  container.innerHTML = sorted.map(item => `
+    <div class="pattern-item">
+      <span>${item[0]}</span>
+      <span style="color: var(--accent); font-weight: bold;">${item[1]}</span>
+    </div>
+  `).join("");
+}
+
+// Memory-Optimized Blobs: Instant exports with absolutely zero memory allocations/concatenation crashes!
+function exportStreamed() {
+  if (linkStorage.length === 0) {
+    alert("No links generated yet!");
+    return;
+  }
+  
+  // Creates the downloadable file from the pre-joined array instantly
+  const blob = new Blob(linkStorage, { type: "text/plain;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `proxy_links_${Date.now()}.txt`;
+  document.body.appendChild(a);
+  a.click();
+  
+  setTimeout(() => {
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }, 100);
+}
+
+function copyAll() {
+  if (linkStorage.length === 0) {
+    alert("Nothing to copy!");
+    return;
+  }
+
+  if (total > 500000) {
+    const proceed = confirm(`Warning: Copying ${total.toLocaleString()} lines directly can freeze your clipboard. Would you like to download as a text file instead?`);
+    if (proceed) {
+      exportStreamed();
+      return;
+    }
+  }
+
+  // Segmented copying to avoid system crashes
+  const textContent = linkStorage.join("");
+  navigator.clipboard.writeText(textContent)
+    .then(() => alert("All links successfully copied to clipboard!"))
+    .catch(err => {
+      alert("Clipboard buffer was blocked or exceeded by OS limits. Use 'Export Streamed TXT' for large lists.");
+    });
+}
+
+function handleSearch() {
+  const query = document.getElementById("search-input").value.trim().toLowerCase();
+  const out = document.getElementById("out");
+  out.innerHTML = "";
+
+  if (!query) {
+    // Show top fallback entries
+    return;
+  }
+
+  let matches = 0;
+  const docFrag = document.createDocumentFragment();
+
+  // Optimized reverse linear search across pre-joined storage blocks
+  for (let i = linkStorage.length - 1; i >= 0; i--) {
+    const lines = linkStorage[i].split("\r\n");
+    for (let j = lines.length - 1; j >= 0; j--) {
+      if (lines[j].toLowerCase().includes(query)) {
+        const row = document.createElement("div");
+        row.className = "console-row";
+        row.innerHTML = `<span>${lines[j]}</span><button class="copy-row-btn" onclick="navigator.clipboard.writeText('${lines[j]}')">Copy</button>`;
+        docFrag.appendChild(row);
+        matches++;
+        if (matches >= MAX_VISIBLE_UI) break;
+      }
+    }
+    if (matches >= MAX_VISIBLE_UI) break;
+  }
+
+  if (matches === 0) {
+    out.innerHTML = `<div style="color: var(--text-muted); text-align: center; margin-top: 50px;">No results match your search.</div>`;
+  } else {
+    out.appendChild(docFrag);
+  }
+}
+
+function drawChart() {
+  const canvas = document.getElementById("chart");
+  const ctx = canvas.getContext("2d");
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  const values = [ipc, loc, san];
+  const max = Math.max(...values, 1);
+  const colors = ["#3b82f6", "#10b981", "#f59e0b"];
+  const labels = ["IP Wildcard", "Local Domain", "Sandbox"];
+
+  const barHeight = 16;
+  const gap = 12;
+
+  for (let i = 0; i < 3; i++) {
+    const percentage = values[i] / max;
+    const currentWidth = Math.max((canvas.width - 150) * percentage, 5);
+    const y = i * (barHeight + gap) + 15;
+
+    ctx.fillStyle = "#9ca3af";
+    ctx.font = "11px system-ui";
+    ctx.fillText(labels[i], 10, y + 12);
+
+    ctx.fillStyle = "#1e293b";
+    ctx.fillRect(110, y, canvas.width - 160, barHeight);
+
+    ctx.fillStyle = colors[i];
+    ctx.fillRect(110, y, currentWidth, barHeight);
+
+    ctx.fillStyle = "#ffffff";
+    ctx.fillText(values[i].toLocaleString(), 115 + currentWidth, y + 12);
+  }
+}
+
+function clearAll() {
+  if (generatorWorker) {
+    generatorWorker.terminate();
+    generatorWorker = null;
+  }
+  linkStorage = [];
+  total = ipc = loc = san = 0;
+  patterns = {};
+  pendingUiData = null;
+  if (animationFrameId) {
+    cancelAnimationFrame(animationFrameId);
+    animationFrameId = null;
+  }
+  document.getElementById("out").innerHTML = `<div style="color: var(--text-muted); text-align: center; margin-top: 50px;">Console cleared.</div>`;
+  document.getElementById("stat-total").textContent = "0";
+  document.getElementById("stat-speed").textContent = "0 links/sec";
+  document.getElementById("stat-ip").textContent = "0";
+  document.getElementById("stat-local").textContent = "0";
+  document.getElementById("stat-sandbox").textContent = "0";
+  document.getElementById("progress-wrapper").style.display = "none";
+  document.getElementById("console-status").textContent = "Ready";
+  renderPatterns();
+  drawChart();
+}
+
+drawChart();
+</script>
+
+</body>
+</html>
