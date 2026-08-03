@@ -1,0 +1,366 @@
+From: <Saved by Blink>
+Snapshot-Content-Location: https://linkgen.neocities.org/
+Subject: Extreme Link Generator Pro (Ultra Performance Edition)
+Date: Sun, 2 Aug 2026 22:10:12 -0400
+MIME-Version: 1.0
+Content-Type: multipart/related;
+	type="text/html";
+	boundary="----MultipartBoundary--RrRBEH0csnyoz7jfIfJAeyfBOBqyH0f0vrFzhKWNqq----"
+
+
+------MultipartBoundary--RrRBEH0csnyoz7jfIfJAeyfBOBqyH0f0vrFzhKWNqq----
+Content-Type: text/html
+Content-ID: <frame-3F4232E55853C560D41183B21286DC77@mhtml.blink>
+Content-Transfer-Encoding: quoted-printable
+Content-Location: https://linkgen.neocities.org/
+
+<!DOCTYPE html><html lang=3D"en"><head><meta http-equiv=3D"Content-Type" co=
+ntent=3D"text/html; charset=3DUTF-8"><link rel=3D"stylesheet" type=3D"text/=
+css" href=3D"cid:css-817db116-9a6f-4f8c-aef1-8cc10e764444@mhtml.blink" /><l=
+ink rel=3D"stylesheet" type=3D"text/css" href=3D"cid:css-110135d5-48e4-410a=
+-a47d-9a289a22deb7@mhtml.blink" />
+
+<meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-scale=3D1.=
+0">
+<title>Extreme Link Generator Pro (Ultra Performance Edition)</title>
+
+
+</head>
+
+<body>
+
+<div class=3D"layout">
+
+  <div class=3D"sidebar">
+    <h2>=E2=9A=A1 Multi-Core Generator</h2>
+
+    <div class=3D"form-group">
+      <label for=3D"mode">Domain Engine</label>
+      <select id=3D"mode">
+        <optgroup label=3D"IP Wildcards">
+          <option value=3D"nip.io">nip.io</option>
+          <option value=3D"sslip.io">sslip.io</option>
+          <option value=3D"xip.io">xip.io</option>
+        </optgroup>
+        <optgroup label=3D"Local/Dev">
+          <option value=3D"localtest.me">localtest.me</option>
+          <option value=3D"lvh.me">lvh.me</option>
+          <option value=3D"vcap.me">vcap.me</option>
+          <option value=3D"traefik.me">traefik.me</option>
+          <option value=3D"traefik.me/">traefik.me/</option>
+          <option value=3D"backname.io">backname.io</option>
+          <option value=3D"anyip.dev">anyip.dev</option>
+          <option value=3D"my.local.ip.co">my.local.ip.co</option>
+          <option value=3D"local-ip.sh">local-ip.sh</option>
+        </optgroup>
+        <optgroup label=3D"Sandbox / Invalid">
+          <option value=3D"test">.test</option>
+          <option value=3D"localhost">.localhost</option>
+          <option value=3D"invalid">.invalid</option>
+        </optgroup>
+      </select>
+    </div>
+
+    <div class=3D"form-group">
+      <label for=3D"ip">Target IP (Required for IP Modes)</label>
+      <input id=3D"ip" value=3D"127.0.0.1" placeholder=3D"e.g. 192.168.1.1"=
+>
+    </div>
+
+    <div class=3D"form-group">
+      <label for=3D"words">Subdomain Pool (Comma Separated)</label>
+      <textarea id=3D"words" placeholder=3D"study, school, admin, portal, s=
+tudent, login, class, grades, dashboard, library, edu, staff"></textarea>
+    </div>
+
+    <div class=3D"form-group">
+      <label>Unthrottled Background Mode</label>
+      <div class=3D"toggle-container">
+        <span style=3D"font-size: 0.8rem; color: var(--text-main);">Prevent=
+ Tab Sleeping</span>
+        <label class=3D"switch">
+          <input type=3D"checkbox" id=3D"keep-alive-toggle">
+          <span class=3D"slider"></span>
+        </label>
+      </div>
+    </div>
+
+    <div class=3D"form-group">
+      <label for=3D"q-val">Q (Custom Quantity)</label>
+      <div style=3D"display: flex; gap: 8px;">
+        <input type=3D"number" id=3D"q-val" value=3D"500" placeholder=3D"Cu=
+stom count" style=3D"flex: 1;">
+        <button style=3D"background: var(--accent); padding: 10px;">Run Q</=
+button>
+      </div>
+    </div>
+
+    <div class=3D"form-group">
+      <label>Batch Size</label>
+      <div class=3D"btn-grid">
+        <button>100</button>
+        <button>1,000</button>
+        <button>10,000</button>
+        <button>100,000</button>
+        <button style=3D"grid-column: span 2; background: var(--accent-succ=
+ess);">=E2=9A=A1 Generate 1,000,000</button>
+        <button style=3D"grid-column: span 2; background: #8b5cf6;">=F0=9F=
+=9A=80 Generate 5,000,000</button>
+      </div>
+    </div>
+
+    <div class=3D"progress-container" id=3D"progress-wrapper">
+      <label style=3D"display:flex; justify-content:space-between;">
+        <span>Progress</span>
+        <span id=3D"progress-pct">0%</span>
+      </label>
+      <div class=3D"progress-bar">
+        <div class=3D"progress-fill" id=3D"progress-fill"></div>
+      </div>
+    </div>
+
+    <div class=3D"stats-panel">
+      <div class=3D"stat-row">
+        <span>Total Processed:</span>
+        <span class=3D"stat-val" id=3D"stat-total">0</span>
+      </div>
+      <div class=3D"stat-row">
+        <span>Speed:</span>
+        <span class=3D"stat-val" style=3D"color:var(--accent-success);" id=
+=3D"stat-speed">0 links/sec</span>
+      </div>
+      <hr style=3D"border: 0; border-top: 1px solid var(--border); margin: =
+4px 0;">
+      <div class=3D"stat-row">
+        <span>IP Wildcards:</span>
+        <span class=3D"stat-val" id=3D"stat-ip">0</span>
+      </div>
+      <div class=3D"stat-row">
+        <span>Local Hosts:</span>
+        <span class=3D"stat-val" id=3D"stat-local">0</span>
+      </div>
+      <div class=3D"stat-row">
+        <span>Sandboxes:</span>
+        <span class=3D"stat-val" id=3D"stat-sandbox">0</span>
+      </div>
+    </div>
+
+    <button class=3D"danger">Clear Session</button>
+  </div>
+
+  <div class=3D"main">
+   =20
+    <div class=3D"main-header">
+      <h2>Live Dashboard</h2>
+      <div class=3D"search-bar">
+        <input type=3D"text" id=3D"search-input" placeholder=3D"Quick searc=
+h generated...">
+      </div>
+    </div>
+
+    <div class=3D"console-wrapper">
+      <div class=3D"console-header">
+        <span class=3D"console-title" id=3D"console-status">Ready</span>
+        <div class=3D"console-actions">
+          <button class=3D"secondary" style=3D"padding: 6px 12px; font-size=
+: 0.75rem;">=F0=9F=93=8B Copy All</button>
+          <button style=3D"padding: 6px 12px; font-size: 0.75rem;">=F0=9F=
+=92=BE Export Streamed TXT</button>
+        </div>
+      </div>
+      <div class=3D"console-output" id=3D"out">
+        <div style=3D"color: var(--text-muted); text-align: center; margin-=
+top: 50px;">Links will populate here during generation. For huge sets, UI o=
+nly displays the newest matches to prevent lag.</div>
+      </div>
+    </div>
+
+    <div class=3D"analytics-section">
+      <div class=3D"chart-container">
+        <div class=3D"console-title" style=3D"margin-bottom: 8px;">Structur=
+e Ratio</div>
+        <canvas id=3D"chart" width=3D"500" height=3D"120"></canvas>
+      </div>
+     =20
+      <div class=3D"top-patterns">
+        <h3>Top Unique Subdomain Prefixes</h3>
+        <div class=3D"pattern-list" id=3D"patterns-list">
+          <div style=3D"color: var(--text-muted);">No data yet</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+
+
+
+<div id=3D"screen-shader" class=3D"on"></div></body></html>
+------MultipartBoundary--RrRBEH0csnyoz7jfIfJAeyfBOBqyH0f0vrFzhKWNqq----
+Content-Type: text/css
+Content-Transfer-Encoding: quoted-printable
+Content-Location: cid:css-110135d5-48e4-410a-a47d-9a289a22deb7@mhtml.blink
+
+@charset "utf-8";
+
+@media screen {
+  html { transition: -webkit-filter 300ms linear; }
+}
+------MultipartBoundary--RrRBEH0csnyoz7jfIfJAeyfBOBqyH0f0vrFzhKWNqq----
+Content-Type: text/css
+Content-Transfer-Encoding: quoted-printable
+Content-Location: cid:css-817db116-9a6f-4f8c-aef1-8cc10e764444@mhtml.blink
+
+@charset "utf-8";
+
+:root { --bg-main: #0b0f19; --bg-card: #151d30; --bg-sidebar: #0e1626; --ac=
+cent: #3b82f6; --accent-hover: #2563eb; --accent-success: #10b981; --text-m=
+ain: #f3f4f6; --text-muted: #9ca3af; --border: #1e293b; }
+
+* { box-sizing: border-box; margin: 0px; padding: 0px; }
+
+body { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI=
+", Roboto, sans-serif; background: var(--bg-main); color: var(--text-main);=
+ height: 100vh; overflow: hidden; }
+
+.layout { display: grid; grid-template-columns: 340px 1fr; height: 100vh; }
+
+.sidebar { background: var(--bg-sidebar); border-right: 1px solid var(--bor=
+der); padding: 24px; display: flex; flex-direction: column; gap: 20px; over=
+flow-y: auto; }
+
+h2 { font-size: 1.25rem; font-weight: 700; color: rgb(255, 255, 255); displ=
+ay: flex; align-items: center; gap: 8px; }
+
+.form-group { display: flex; flex-direction: column; gap: 6px; }
+
+label { font-size: 0.75rem; font-weight: 600; text-transform: uppercase; co=
+lor: var(--text-muted); letter-spacing: 0.05em; }
+
+input, textarea, select { width: 100%; padding: 10px 12px; background: var(=
+--bg-main); border: 1px solid var(--border); color: var(--text-main); borde=
+r-radius: 8px; font-family: inherit; font-size: 0.9rem; transition: border-=
+color 0.15s; }
+
+input:focus, textarea:focus, select:focus { outline: none; border-color: va=
+r(--accent); }
+
+textarea { resize: vertical; height: 80px; }
+
+.btn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+button { padding: 10px 16px; border-width: medium; border-style: none; bord=
+er-color: currentcolor; border-image: none; border-radius: 8px; background:=
+ var(--accent); color: white; font-weight: 600; font-size: 0.85rem; cursor:=
+ pointer; transition: 0.15s; display: inline-flex; align-items: center; jus=
+tify-content: center; gap: 6px; }
+
+button:hover:not(:disabled) { background: var(--accent-hover); }
+
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+button.secondary { background: rgb(30, 41, 59); border: 1px solid var(--bor=
+der); }
+
+button.secondary:hover:not(:disabled) { background: rgb(51, 65, 85); }
+
+button.danger { background: rgb(239, 68, 68); }
+
+button.danger:hover:not(:disabled) { background: rgb(220, 38, 38); }
+
+.toggle-container { display: flex; align-items: center; justify-content: sp=
+ace-between; background: var(--bg-main); padding: 10px 12px; border: 1px so=
+lid var(--border); border-radius: 8px; }
+
+.switch { position: relative; display: inline-block; width: 44px; height: 2=
+2px; }
+
+.switch input { opacity: 0; width: 0px; height: 0px; }
+
+.slider { position: absolute; cursor: pointer; inset: 0px; background-color=
+: rgb(51, 65, 85); transition: 0.2s; border-radius: 22px; }
+
+.slider::before { position: absolute; content: ""; height: 16px; width: 16p=
+x; left: 3px; bottom: 3px; background-color: white; transition: 0.2s; borde=
+r-radius: 50%; }
+
+input:checked + .slider { background-color: var(--accent-success); }
+
+input:checked + .slider::before { transform: translateX(22px); }
+
+.stats-panel { background: var(--bg-main); border: 1px solid var(--border);=
+ border-radius: 10px; padding: 16px; display: flex; flex-direction: column;=
+ gap: 12px; }
+
+.stat-row { display: flex; justify-content: space-between; font-size: 0.85r=
+em; }
+
+.stat-val { font-family: monospace; font-weight: bold; }
+
+.progress-container { display: none; flex-direction: column; gap: 6px; }
+
+.progress-bar { width: 100%; height: 8px; background: var(--border); border=
+-radius: 4px; overflow: hidden; }
+
+.progress-fill { width: 0%; height: 100%; background: var(--accent-success)=
+; transition: width 0.1s linear; }
+
+.main { padding: 24px; display: flex; flex-direction: column; gap: 20px; ov=
+erflow: hidden; }
+
+.main-header { display: flex; justify-content: space-between; align-items: =
+center; }
+
+.search-bar { display: flex; gap: 8px; width: 320px; }
+
+.console-wrapper { flex: 1 1 0%; background: var(--bg-sidebar); border: 1px=
+ solid var(--border); border-radius: 12px; display: flex; flex-direction: c=
+olumn; overflow: hidden; }
+
+.console-header { background: var(--bg-card); padding: 12px 16px; border-bo=
+ttom: 1px solid var(--border); display: flex; justify-content: space-betwee=
+n; align-items: center; }
+
+.console-title { font-size: 0.85rem; font-weight: 600; text-transform: uppe=
+rcase; letter-spacing: 0.05em; color: var(--text-muted); }
+
+.console-actions { display: flex; gap: 8px; }
+
+.console-output { flex: 1 1 0%; padding: 16px; overflow-y: auto; font-famil=
+y: monospace; font-size: 0.85rem; display: flex; flex-direction: column; ga=
+p: 6px; }
+
+.console-row { display: flex; justify-content: space-between; align-items: =
+center; padding: 6px 10px; background: var(--bg-main); border-radius: 6px; =
+border: 1px solid transparent; }
+
+.console-row:hover { border-color: var(--border); }
+
+.copy-row-btn { background: transparent; padding: 4px 8px; font-size: 0.75r=
+em; border: 1px solid var(--border); }
+
+.copy-row-btn:hover { background: var(--bg-card); }
+
+.analytics-section { display: grid; grid-template-columns: 1fr 300px; gap: =
+16px; height: 180px; }
+
+.chart-container { background: var(--bg-sidebar); border: 1px solid var(--b=
+order); border-radius: 12px; padding: 16px; display: flex; flex-direction: =
+column; justify-content: space-between; }
+
+canvas { flex: 1 1 0%; width: 100%; }
+
+.top-patterns { background: var(--bg-sidebar); border: 1px solid var(--bord=
+er); border-radius: 12px; padding: 16px; display: flex; flex-direction: col=
+umn; gap: 10px; overflow-y: auto; }
+
+.top-patterns h3 { font-size: 0.85rem; color: var(--text-muted); text-trans=
+form: uppercase; }
+
+.pattern-list { display: flex; flex-direction: column; gap: 4px; font-size:=
+ 0.8rem; font-family: monospace; }
+
+.pattern-item { display: flex; justify-content: space-between; }
+------MultipartBoundary--RrRBEH0csnyoz7jfIfJAeyfBOBqyH0f0vrFzhKWNqq------
